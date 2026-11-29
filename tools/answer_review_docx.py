@@ -58,7 +58,7 @@ def main() -> None:
         set_font(r, size=9)
         r.font.color.rgb = RGBColor(0x8A, 0x92, 0x9E)
 
-        img = ROOT / "web" / it["img"]
+        img = ROOT / it["img"]
         width = Cm(16.5)
         doc.add_picture(str(img), width=width)
 

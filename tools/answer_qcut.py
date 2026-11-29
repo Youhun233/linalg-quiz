@@ -18,7 +18,7 @@ import cropscan  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 PDF = (r"D:\张宇考研数学基础30讲-基础300题【线性代数分册】2024版 -- 张宇 -- 2023 "
        r"-- 北京理工大学出版社 -- bfb756880c9d977e7b82936d3d9dd968 -- Anna’s Archive.pdf")
-OUT = ROOT / "web" / "assets" / "scan" / "answers_q"
+OUT = ROOT / "assets" / "scan" / "answers_q"
 
 # 题号: (页, 起始块)  —— 逐页对照块图人工确认
 MANIFEST: dict[str, tuple[int, int]] = {
@@ -125,7 +125,7 @@ def build(pairs: list[tuple[str, int, int]]) -> None:
                 y += gap
         path = OUT / f"ans_{no}.jpg"
         canvas.save(path, quality=88, optimize=True, progressive=True)
-        made.append({"no": no, "img": str(path.relative_to(ROOT / "web")).replace("\\", "/"),
+        made.append({"no": no, "img": str(path.relative_to(ROOT)).replace("\\", "/"),
                      "w": canvas.width, "h": canvas.height, "page": pno,
                      "pages": len(imgs)})
         print(f"  {no:>5}  {canvas.width}x{canvas.height}  {path.stat().st_size // 1024:>3} KB"
@@ -133,7 +133,7 @@ def build(pairs: list[tuple[str, int, int]]) -> None:
 
     meta = ROOT / "work" / "scan" / "answers_q.json"
     meta.write_text(json.dumps(made, ensure_ascii=False, indent=1), encoding="utf-8")
-    total = sum((ROOT / "web" / m["img"]).stat().st_size for m in made)
+    total = sum((ROOT / m["img"]).stat().st_size for m in made)
     print(f"\n共 {len(made)} 题，合计 {total // 1024} KB -> {meta}")
 
 

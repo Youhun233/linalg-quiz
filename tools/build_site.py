@@ -14,7 +14,7 @@ from knowledge import CHAPTERS, ENTRIES  # noqa: E402
 from qdata import QUESTIONS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-WEB = ROOT / "web"
+WEB = ROOT
 
 # 知识点 → 章节
 TOPIC_CHAPTER: dict[str, str] = {}

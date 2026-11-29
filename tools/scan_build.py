@@ -29,7 +29,7 @@ import cropscan  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "work" / "scan"
-OUT = ROOT / "web" / "assets" / "scan"
+OUT = ROOT / "assets" / "scan"
 MANIFEST = WORK / "scan_manifest.json"
 
 PDF = (r"D:\张宇考研数学基础30讲-基础300题【线性代数分册】2024版 -- 张宇 -- 2023 "
@@ -96,7 +96,7 @@ def cmd_build(pdf: str) -> None:
         made.append({
             "id": f"zy-{q['no']}", "lec": lec, "no": q["no"],
             "type": q.get("type", "计算"),
-            "img": str(path.relative_to(ROOT / "web")).replace("\\", "/"),
+            "img": str(path.relative_to(ROOT)).replace("\\", "/"),
             "w": merged.width, "h": merged.height,
             "page": q["spans"][0][0],
             "tags": q.get("tags", []),

@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "work" / "scan" / "answers_q.json"
-OUT = ROOT / "web" / "preview_answers.html"
+OUT = ROOT / "preview_answers.html"
 
 HTML_HEAD = """<!DOCTYPE html>
 <html lang="zh-CN">

@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PDF = (r"D:\张宇考研数学基础30讲-基础300题【线性代数分册】2024版 -- 张宇 -- 2023 "
        r"-- 北京理工大学出版社 -- bfb756880c9d977e7b82936d3d9dd968 -- Anna’s Archive.pdf")
 
-OUT = ROOT / "web" / "assets" / "scan" / "answers"
+OUT = ROOT / "assets" / "scan" / "answers"
 
 RANGES = {
     1: (17, 19),
@@ -49,7 +49,7 @@ def main() -> None:
             total += size
             pages.append({
                 "page": pno,
-                "img": str(path.relative_to(ROOT / "web")).replace("\\", "/"),
+                "img": str(path.relative_to(ROOT)).replace("\\", "/"),
                 "w": page.width,
                 "h": page.height,
             })

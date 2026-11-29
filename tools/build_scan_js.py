@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "work" / "scan" / "scan_manifest.json"
 QUESTIONS = ROOT / "work" / "scan" / "scan_questions.json"
 ANSWERS = ROOT / "work" / "scan" / "answers_index.json"
-OUT = ROOT / "web" / "scan_data.js"
+OUT = ROOT / "scan_data.js"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scan_answers import CHOICE, SHORT  # noqa: E402
@@ -86,7 +86,7 @@ def main() -> None:
         f"window.SCAN = {payload};\n",
         encoding="utf-8",
     )
-    total_bytes = sum((ROOT / "web" / q["img"]).stat().st_size for q in questions)
+    total_bytes = sum((ROOT / q["img"]).stat().st_size for q in questions)
     print(f"wrote {OUT} ({OUT.stat().st_size} bytes)")
     print(f"讲次 {len(lectures)}，题目 {len(questions)}，图片 {total_bytes // 1024} KB")
     for lec in lectures:

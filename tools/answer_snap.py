@@ -20,7 +20,7 @@ import cropscan  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 PDF = (r"D:\张宇考研数学基础30讲-基础300题【线性代数分册】2024版 -- 张宇 -- 2023 "
        r"-- 北京理工大学出版社 -- bfb756880c9d977e7b82936d3d9dd968 -- Anna’s Archive.pdf")
-OUT = ROOT / "web" / "assets" / "scan" / "answers_q"
+OUT = ROOT / "assets" / "scan" / "answers_q"
 
 MARKS: dict[str, tuple[int, float]] = {
     # 第1讲（p17–p19）
@@ -199,7 +199,7 @@ def build(pairs: list[tuple[str, int, float]]) -> None:
                 y += gap
         path = OUT / f"ans_{no}.jpg"
         canvas.save(path, quality=88, optimize=True, progressive=True)
-        made.append({"no": no, "img": str(path.relative_to(ROOT / "web")).replace("\\", "/"),
+        made.append({"no": no, "img": str(path.relative_to(ROOT)).replace("\\", "/"),
                      "w": canvas.width, "h": canvas.height, "page": pno, "pages": len(imgs)})
         print(f"  {no:>5}  {canvas.width}x{canvas.height}  {path.stat().st_size // 1024:>3} KB  段 {len(imgs)}")
 
