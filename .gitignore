@@ -1,0 +1,6 @@
+﻿work/
+.pylibs/
+__pycache__/
+*.pyc
+web/assets/scan/answers/lec*_p*.jpg
+work/bin/
