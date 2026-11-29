@@ -5,6 +5,18 @@
 92 道判断题 + 张宇《基础300题·线性代数分册》80 道习题，全部配文字解析；
 31 个知识词条。纯静态、离线可用，双击 `index.html` 也能本地打开。
 
+## 怎么自己加新题库
+
+完整流程见 **[PIPELINE.md](PIPELINE.md)**——从 PDF 体检、切题、切答案、
+转录解析到发布，每一步的命令和「哪里需要人工判读」都写清楚了。
+
+一句话版本：
+
+```
+pipeline.py probe → scan_build.py preview/build → answer_ruler.py → answer_snap.py
+→ 写 scan_solutions.py → build_scan_js.py → git push
+```
+
 ## 打开方式
 
 直接双击 `web/index.html`（Chrome / Edge / Firefox 均可）。
