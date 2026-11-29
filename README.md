@@ -17,6 +17,18 @@ pipeline.py probe → scan_build.py preview/build → answer_ruler.py → answer
 → 写 scan_solutions.py → build_scan_js.py → git push
 ```
 
+## 想换一门课？用模板
+
+**[template/](template/README.md)** 是一套去掉了本课程内容的通用站点，
+只有示例数据，改两个文件就能用：
+
+```bash
+python tools/new_site.py --out ../数据结构题库 --title "数据结构期末复习"
+```
+
+然后编辑 `config.js`（标题/来源名）和 `data.js`、`scan_data.js`（题目），
+双击 `index.html` 就能跑。数据结构说明见模板内的 README。
+
 ## 打开方式
 
 直接双击 `web/index.html`（Chrome / Edge / Firefox 均可）。

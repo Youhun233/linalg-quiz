@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>线性代数期末复习驿站</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="42" height="42" role="img">
+          <defs>
+            <linearGradient id="lgBrand" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2f6fed"/>
+              <stop offset="1" stop-color="#6c4cf1"/>
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="12" fill="url(#lgBrand)"/>
+          <path d="M14.5 12h-2.6v16h2.6" fill="none" stroke="#fff" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+          <path d="M25.5 12h2.6v16h-2.6" fill="none" stroke="#fff" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+          <circle cx="17.6" cy="16.6" r="1.7" fill="#fff"/>
+          <circle cx="22.4" cy="16.6" r="1.7" fill="#fff"/>
+          <circle cx="17.6" cy="23.4" r="1.7" fill="#fff"/>
+          <circle cx="22.4" cy="23.4" r="1.7" fill="#fff"/>
+        </svg>
+      </span>
+      <div>
+        <h1>线性代数期末复习驿站</h1>
+        <p class="sub" id="subtitle">期末复习</p>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-view="bank">题库</button>
+      <button class="tab" data-view="practice">刷题</button>
+      <button class="tab" data-view="key">答案</button>
+      <button class="tab" data-view="kb">知识库</button>
+      <button class="tab" data-view="wrong">错题本</button>
+      <button class="tab" data-view="about">说明</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 题库 -->
+  <section id="view-bank" class="view active">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="搜索题干、知识点、题号…">
+      <select id="source">
+        <option value="">全部来源</option>
+      </select>
+      <select id="scope"><option value="">全部范围</option></select>
+      <select id="type">
+        <option value="">全部题型</option>
+        <option value="judge">判断题</option>
+        <option value="选择">选择题</option>
+        <option value="填空">填空题</option>
+        <option value="计算">计算题</option>
+        <option value="证明">证明题</option>
+      </select>
+      <select id="status">
+        <option value="">全部状态</option>
+        <option value="todo">未做</option>
+        <option value="right">做对</option>
+        <option value="wrong">做错</option>
+      </select>
+      <button id="reset" class="ghost" title="清空本地记录">重置记录</button>
+    </div>
+    <div class="progress">
+      <div class="bar"><i id="bar"></i></div>
+      <span id="progtext">0 / 0</span>
+    </div>
+    <div id="qlist" class="qlist"></div>
+    <p id="empty" class="empty" hidden>没有符合条件的题目。</p>
+  </section>
+
+  <!-- 刷题 -->
+  <section id="view-practice" class="view">
+
+    <div id="practice-setup" class="psetup">
+      <h2 class="h2">开始一组练习</h2>
+      <div class="psetup-grid">
+        <label>题库
+          <select id="psSource">
+            <option value="all">全部</option>
+          </select>
+        </label>
+        <label>范围
+          <select id="psScope"><option value="">全部范围</option></select>
+        </label>
+        <label>题型
+          <select id="psType">
+            <option value="">全部题型</option>
+            <option value="judge">判断题</option>
+            <option value="选择">选择题</option>
+            <option value="填空">填空题</option>
+            <option value="计算">计算题</option>
+            <option value="证明">证明题</option>
+          </select>
+        </label>
+        <label>顺序
+          <select id="psOrder">
+            <option value="random">随机</option>
+            <option value="seq">按题号</option>
+          </select>
+        </label>
+        <label>题量
+          <select id="psCount">
+            <option value="10">10 题</option>
+            <option value="20" selected>20 题</option>
+            <option value="30">30 题</option>
+            <option value="0">全部</option>
+          </select>
+        </label>
+        <label class="ps-check"><input type="checkbox" id="psOnlyNew"> 只练没做过的</label>
+        <label class="ps-check"><input type="checkbox" id="psOnlyWrong"> 只练做错的</label>
+      </div>
+      <div class="psetup-foot">
+        <button id="psStart" class="primary">开始刷题</button>
+        <span id="psPool" class="hint"></span>
+      </div>
+      <p class="hint">做题时可用键盘：判断题按 1 对 / 2 错，选择题按 A B C D，空格或回车进入下一题。</p>
+    </div>
+
+    <div id="practice-run" hidden>
+      <div class="pbar">
+        <button id="pExit" class="ghost small">退出</button>
+        <span id="pProgress" class="pbar-text">1 / 20</span>
+        <div class="pbar-track"><i id="pBarFill"></i></div>
+        <span id="pScore" class="pbar-score">✓ 0　✗ 0</span>
+      </div>
+
+      <article class="pcard">
+        <div class="phead">
+          <span id="pTag" class="ptag"></span>
+          <span id="pNo" class="pno"></span>
+        </div>
+        <div id="pbody" class="pbody"></div>
+        <div id="pactions" class="pactions"></div>
+        <div id="pfeedback" class="pfeedback" hidden></div>
+      </article>
+    </div>
+
+    <div id="practice-summary" hidden>
+      <div class="psum-card">
+        <h2>本组完成</h2>
+        <p id="psumText" class="psum-text"></p>
+        <div class="psum-actions">
+          <button id="psumAgain" class="primary">再来一组</button>
+          <button id="psumWrong" class="ghost">只看这组错题</button>
+          <button id="psumClose" class="ghost">返回设置</button>
+        </div>
+        <div id="psumList" class="psum-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 答案速查 -->
+  <section id="view-key" class="view">
+    <div class="toolbar">
+      <select id="keyLec"><option value="">全部讲次</option></select>
+      <span class="inline-hint">张宇 80 题的答案速查（选择题给字母，填空给结果）；点题号可跳到题目</span>
+    </div>
+    <div id="keylist" class="keylist"></div>
+  </section>
+
+  <!-- 知识库 -->
+  <section id="view-kb" class="view">
+    <div class="kb-layout">
+      <aside class="kb-side">
+        <input id="kbsearch" type="search" placeholder="搜索词条…">
+        <div id="kbtree"></div>
+      </aside>
+      <div id="kbdetail" class="kb-detail">
+        <p class="empty">从左侧选择一个知识词条。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 错题本 -->
+  <section id="view-wrong" class="view">
+    <h2 class="h2">错题本</h2>
+    <p class="hint">做错的题会自动收集到这里；答对后可移出。</p>
+    <div id="wronglist" class="qlist"></div>
+  </section>
+
+  <!-- 说明 -->
+  <section id="view-about" class="view">
+    <h2 class="h2">这份题库是怎么来的</h2>
+    <div class="prose">
+      <p>源文件是两份 PDF：一份 5 页的判断题题目、一份 15 页的<b>手写解答版</b>。
+      两份都没有可用的中文文字层——字体是被剥离了 cmap 的 SimHei 子集，
+      直接抽取只能得到乱码。</p>
+      <p>处理办法：</p>
+      <ul>
+        <li>把嵌入字体里的字形轮廓做成「指纹」，与系统原版 SimHei 的 28345 个字形逐个比对，反查出每个字符的 Unicode；</li>
+        <li>从 Type1 字体程序的明文 <code>/Encoding</code> 数组还原数学符号（<code>|</code>、<code>≠</code>、<code>∈</code> 等）；</li>
+        <li>按 12pt 正文 / 8pt 上标、抬高 4.3pt 的几何关系还原上下标；</li>
+        <li>按文字层坐标重建页面图像，逐页核对矩阵版式；</li>
+        <li>答案来自老师手画的 ✓/✗（PDF Ink 注释），已逐页人工核对 92 题；其中 5 题原卷未画勾叉，按老师推导判定。</li>
+      </ul>
+      <p>所有记录（做题进度、错题）都存在你浏览器本地，不上传任何服务器。</p>
+    </div>
+    <h2 class="h2">刷题模式</h2>
+    <div class="prose">
+      <p>「题库」是浏览和查阅，「刷题」是做题。刷题模式一次只出一题，答完立刻判对错，再进下一题。</p>
+      <ul>
+        <li>可组合题库来源（判断题 / 张宇习题 / 全部）、范围（章节或讲次）、题型、顺序与题量；</li>
+        <li>支持「只练没做过的」「只练做错的」；</li>
+        <li>判断题按 √/× 判分，张宇选择题点 A/B/C/D 判分，填空与计算题点「看答案」自评；</li>
+        <li>一组结束给出正确率与错题清单，可一键重做本组错题；</li>
+        <li>平板/桌面可用键盘：判断题 <code>1</code> 对、<code>2</code> 错，选择题 <code>A</code>~<code>D</code>，空格或回车下一题；</li>
+        <li>题干图片按屏幕高度自动缩放，点击可放大到原图。</li>
+      </ul>
+    </div>
+
+    <h2 class="h2">题库结构</h2>
+    <div class="prose">
+      <p>题库里现在有两套题，在同一个列表里按「来源」筛选：</p>
+      <ul>
+        <li><b>判断题 92 道</b>：文字题，答案是 √ 或 ×；</li>
+        <li><b>张宇习题 80 道</b>（《基础300题·线性代数分册》6 讲）：题干是原书高清裁片，
+          其中 32 道选择题可点 A/B/C/D 判分，其余题目点「看答案」「看解析」。</li>
+      </ul>
+      <p>按「范围」可以只练某一章或某一讲，按「题型」可以只练选择题或计算题。</p>
+    </div>
+
+    <h2 class="h2">张宇习题是图片题</h2>
+    <div class="prose">
+      <p>这本书是纯扫描件，没有文字层。数学公式逐字转录风险太高，所以正文直接用原书裁片，
+      AI 只负责找题目边界、判定题型、打知识点标签，不碰题目内容本身。</p>
+      <ul>
+        <li>全部从 500 DPI 扫描图裁切，输出 2200px 宽、灰度、质量 90；</li>
+        <li>增强链：自适应对比度 → 压黑白除底灰 → LANCZOS 重采样 → 轻度锐化，不做二值化、不做 AI 超分；</li>
+        <li>跨页题（如 1.8）自动拼接，中间用虚线标出分页位置；</li>
+        <li>切点由人工逐页确认，确保落在两题之间的空白里，不会切断内容；</li>
+        <li>答案：32 道选择题录入了答案字母，点击 A/B/C/D 立即判分；</li>
+        <li><b>解析全部转成文字</b>：80 题逐题转录，矩阵用表格排版、分数用上下结构，点「看解析」秒开；
+          想对照原书排版可点「对照原图」。</li>
+      </ul>
+    </div>
+
+    <h2 class="h2">误触保护</h2>
+    <div class="prose">
+      <p>手机上按返回键不会直接退出：第一次返回退到上一个标签，退到第一个标签时再返回会弹出确认框。
+      做题记录都已存在本地，选择「离开」也不丢。</p>
+    </div>
+
+    <h2 class="h2">可能存在的偏差</h2>
+    <div class="prose">
+      <ul>
+        <li>少数含矩阵的题目，矩阵中的分数可能显示为「−1/2」形式；</li>
+        <li>Q78 的矩阵按版面还原，若与原卷有出入以原卷为准。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- 图片放大 -->
+<div id="lightbox" class="lightbox" hidden>
+  <button class="lb-close" type="button" aria-label="关闭">×</button>
+  <img id="lbimg" alt="题目大图">
+  <p class="lb-tip">点击空白处或按 Esc 关闭</p>
+</div>
+
+<!-- 离开确认 -->
+<div id="exitbox" class="modal" hidden>
+  <div class="modal-card">
+    <h3>要离开复习驿站吗？</h3>
+    <p class="modal-sub">做题记录已保存在本机浏览器里，下次打开还在。</p>
+    <div class="modal-actions">
+      <button id="exitStay" class="primary" type="button">继续复习</button>
+      <button id="exitLeave" class="ghost" type="button">离开</button>
+    </div>
+  </div>
+</div>
+
+<!-- 答案解析 -->
+<div id="ansbox" class="lightbox ansbox" hidden>
+  <button class="lb-close" type="button" aria-label="关闭">×</button>
+  <div class="ans-wrap">
+    <h3 id="anstitle" class="ans-title"></h3>
+    <div id="ansscroll" class="ans-scroll"></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="scan_data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

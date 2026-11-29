@@ -3,8 +3,8 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'web/index.html'), 'utf8');
-const js = fs.readFileSync(path.join(root, 'web/app.js'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const js = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 
 const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map(m => m[1]));
 // 这些 id 是 JS 动态生成的，不在静态 HTML 里
@@ -16,7 +16,7 @@ const views = [...html.matchAll(/data-view="([^"]+)"/g)].map(m => m[1]);
 const sections = [...html.matchAll(/id="view-([^"]+)"/g)].map(m => m[1]);
 
 const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]);
-const noFile = scripts.filter(s => !fs.existsSync(path.join(root, 'web', s)));
+const noFile = scripts.filter(s => !fs.existsSync(path.join(root, s)));
 
 console.log('HTML id 数      :', ids.size);
 console.log('app.js 引用 id  :', used.size);

@@ -20,9 +20,9 @@ global.document = {
 global.localStorage = { getItem: () => null, setItem: noop };
 global.confirm = () => false;
 
-eval(fs.readFileSync(path.join(root, 'web/data.js'), 'utf8'));
-eval(fs.readFileSync(path.join(root, 'web/scan_data.js'), 'utf8'));
-eval(fs.readFileSync(path.join(root, 'web/app.js'), 'utf8'));
+eval(fs.readFileSync(path.join(root, 'data.js'), 'utf8'));
+eval(fs.readFileSync(path.join(root, 'scan_data.js'), 'utf8'));
+eval(fs.readFileSync(path.join(root, 'app.js'), 'utf8'));
 
 const api = window.__QB_DEBUG;
 const judgeCount = window.QB.questions.length;

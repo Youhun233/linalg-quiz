@@ -80,6 +80,58 @@
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  /* ---------------------------------------------------------------- 站点配置 */
+  function siteCfg() {
+    return window.SITE || { title: '复习题库', subtitle: '复习', sources: [], kbTitle: '知识库' };
+  }
+
+  function sourceLabel(key) {
+    const s = siteCfg().sources.find(x => x.key === key);
+    return s ? s.label : key;
+  }
+
+  function applySiteConfig() {
+    const cfg = siteCfg();
+    if (cfg.title) document.title = cfg.title;
+    const h1 = document.querySelector('.brand h1');
+    if (h1 && cfg.title) h1.textContent = cfg.title;
+    const sub = $('#subtitle');
+    if (sub && cfg.subtitle) sub.textContent = cfg.subtitle;
+
+    // 题库来源下拉
+    const srcSel = $('#source');
+    if (srcSel) {
+      while (srcSel.options.length > 1) srcSel.remove(1);
+      cfg.sources.forEach(s => {
+        const o = document.createElement('option');
+        o.value = s.key;
+        o.textContent = s.label;
+        srcSel.appendChild(o);
+      });
+    }
+
+    // 刷题题库下拉（带题数）
+    const psSel = $('#psSource');
+    if (psSel) {
+      psSel.innerHTML = '';
+      const counts = {};
+      if (window.QBANK) counts.judge = (window.QBANK.questions || []).length;
+      if (window.SCAN) counts.scan = (window.SCAN.questions || []).length;
+      const total = Object.values(counts).reduce((a, b) => a + b, 0);
+      const oAll = document.createElement('option');
+      oAll.value = 'all';
+      oAll.textContent = '全部（' + total + '）';
+      psSel.appendChild(oAll);
+      cfg.sources.forEach(s => {
+        if (!counts[s.key]) return;
+        const o = document.createElement('option');
+        o.value = s.key;
+        o.textContent = s.label + '（' + counts[s.key] + '）';
+        psSel.appendChild(o);
+      });
+    }
+  }
+
   /* ---------------------------------------------------------------- 题库 */
   const filters = { text: '', source: '', scope: '', type: '', status: '' };
 
@@ -236,7 +288,7 @@
 
     const grouped = !filters.source && !filters.type && !filters.scope;
     const groups = grouped
-      ? [['judge', '判断题'], ['scan', '张宇习题']]
+      ? siteCfg().sources.map(s => [s.key, s.label])
       : [[items.length ? items[0].src : 'judge', '']];
 
     const frag = document.createDocumentFragment();
@@ -1002,13 +1054,14 @@
 
   /* ---------------------------------------------------------------- 初始化 */
   function init() {
+    applySiteConfig();
     const sub = $('#subtitle');
     if (sub) {
       const parts = [];
-      parts.push('判断题 ' + Q.length);
-      if (SCAN) parts.push('张宇 ' + SCAN.questions.length);
-      parts.push('知识点 ' + KB.length);
-      sub.textContent = parts.join(' · ');
+      if (typeof Q !== 'undefined' && Q && Q.length) parts.push(sourceLabel('judge') + ' ' + Q.length);
+      if (typeof SCAN !== 'undefined' && SCAN) parts.push(sourceLabel('scan') + ' ' + SCAN.questions.length);
+      if (typeof KB !== 'undefined' && KB) parts.push('知识点 ' + KB.length);
+      if (parts.length) sub.textContent = parts.join(' · ');
     }
 
     // 范围下拉：判断题按章节、张宇按讲次，分组显示
