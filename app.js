@@ -115,7 +115,7 @@
     if (psSel) {
       psSel.innerHTML = '';
       const counts = {};
-      if (window.QBANK) counts.judge = (window.QBANK.questions || []).length;
+      if (window.QB) counts.judge = (window.QB.questions || []).length;
       if (window.SCAN) counts.scan = (window.SCAN.questions || []).length;
       const total = Object.values(counts).reduce((a, b) => a + b, 0);
       const oAll = document.createElement('option');
